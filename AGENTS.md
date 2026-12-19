@@ -1,0 +1,2 @@
+- Project scope: [ad594x overview](docs/project.md)
+- Repository layout: [Documentation layout](docs/project.md#documentation-layout)

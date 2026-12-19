@@ -1,0 +1,2 @@
+- Project scope: [ad594x overview](docs/project.md)
+- Contributor instructions: [Agent routing](AGENTS.md)
