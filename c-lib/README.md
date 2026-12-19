@@ -1,0 +1,2 @@
+- Build, link, override functions, and use either source release: [Library guide](docs/library.md)
+- Device register and formula source: [Parsed datasheet](../references/parsed-datasheet/README.md)

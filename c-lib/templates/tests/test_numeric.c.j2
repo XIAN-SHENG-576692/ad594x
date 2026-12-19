@@ -1,0 +1,102 @@
+#include "{{ p }}adc.h"
+#include "{{ p }}calibration.h"
+#include "{{ p }}fifo.h"
+#include "{{ p }}gpio.h"
+#include "{{ p }}high_speed.h"
+#include "{{ p }}interrupt.h"
+#include "{{ p }}low_power.h"
+#include "{{ p }}register.h"
+#include "{{ p }}sequencer.h"
+#include "{{ p }}spi.h"
+#include "{{ p }}system.h"
+#include "{{ p }}wake_timer.h"
+#include "{{ p }}waveform.h"
+
+#define {{ P }}CHECK(condition) do { if (!(condition)) { return __LINE__; } } while (0)
+
+int main(void)
+{
+    {{ P }}CHECK({{ P }}ADCCON_REG_ADDR == UINT32_C(0x21A8));
+    {{ P }}CHECK({{ P }}ADCCON_MUXSELN_POSITION == 8U && {{ P }}ADCCON_MUXSELN_WIDTH == 5U);
+    {{ P }}CHECK({{ P }}ADCCON_MUXSELN_ENUM_VBIAS_CAP == UINT32_C(8));
+    {{ P }}CHECK({{ P }}ADCCON_NOT_SPECIFIED_28_19_MASK == UINT32_C(0x1FF80000));
+    {{ P }}CHECK({{ P }}GP0TGL_READABLE_MASK == 0U && {{ P }}GP0TGL_WRITABLE_MASK == 255U);
+    {{ P }}CHECK({{ P }}RSTSTA_W1C_MASK == UINT32_C(0xB));
+    {{ P }}CHECK({{ P }}INTCCLR_READABLE_MASK == 0U && {{ P }}INTCCLR_W1C_MASK == UINT32_C(0xAF83A1FF));
+    {{ P }}CHECK({{ P }}EICLR_W1C_MASK == UINT32_C(0xFF));
+    {{ P }}CHECK({{ P }}CMDFIFOWRITE_WRITABLE_MASK == UINT32_MAX);
+    {{ P }}CHECK({{ P }}CALDATLOCK_REG_RESET_VALUE == 0U);
+    {{ P }}CHECK({{ P }}CALDATLOCK_KEY_RESET_VALUE_ALTERNATE == UINT32_C(0xDE87A5A0));
+    {{ P }}CHECK({{ p }}field_encode_u32(8U, {{ P }}ADCCON_MUXSELN_MASK, {{ P }}ADCCON_MUXSELN_POSITION) == 0x800U);
+    {{ P }}CHECK({{ p }}field_extract_u32(0x8FFU, {{ P }}ADCCON_MUXSELN_MASK, {{ P }}ADCCON_MUXSELN_POSITION) == 8U);
+    {{ P }}CHECK({{ p }}field_encode_u32(8U, UINT32_MAX, 32U) == 0U);
+    {{ P }}CHECK({{ p }}field_replace_u32(0x1234U, 8U, UINT32_MAX, 32U) == 0x1234U);
+    {{ P }}CHECK({{ p }}register_update_u32(0xC1FFU, 0U, 0x8000U, {{ P }}EICLR_WRITABLE_MASK,
+                                        {{ P }}EICLR_W1C_MASK) == 0x4100U);
+
+    {{ P }}CHECK({{ p }}spi_value_width_u8(0x0FFFU) == 16U && {{ p }}spi_value_width_u8(0x1000U) == 32U);
+    {{ P }}CHECK({{ p }}spi_value_width_u8(0x3014U) == 32U && {{ p }}spi_value_width_u8(0x3015U) == 16U);
+    {{ P }}CHECK({{ p }}spi_address_byte_u8(0x21A8U, 0U) == 0x20U);
+    {{ P }}CHECK({{ p }}spi_address_byte_u8(0x21A8U, 1U) == 0x21U);
+    {{ P }}CHECK({{ p }}spi_address_byte_u8(0x21A8U, 2U) == 0xA8U);
+    {{ P }}CHECK({{ p }}spi_write_byte_u8(0x21A8U, 0x12345678U, 1U) == 0x12U);
+    {{ P }}CHECK({{ p }}spi_write_byte_u8(0x0400U, 0x12345678U, 1U) == 0x56U);
+    {{ P }}CHECK({{ p }}spi_write_byte_u8(0x0400U, 0x12345678U, 3U) == 0U);
+    {{ P }}CHECK({{ p }}spi_read_byte_u8(0U) == 0x6DU && {{ p }}spi_read_byte_u8(1U) == 0U);
+    {{ P }}CHECK({{ p }}spi_fifo_burst_size_u64(2U) == 0U && {{ p }}spi_fifo_burst_size_u64(3U) == 19U);
+    {{ P }}CHECK({{ p }}spi_fifo_burst_byte_u8(3U, 0U) == 0x5FU);
+    {{ P }}CHECK({{ p }}spi_fifo_burst_byte_u8(3U, 10U) == 0U);
+    {{ P }}CHECK({{ p }}spi_fifo_burst_byte_u8(3U, 11U) == 0x44U);
+    {{ P }}CHECK({{ p }}spi_fifo_burst_byte_u8(3U, 18U) == 0x44U);
+    {{ P }}CHECK({{ p }}spi_fifo_burst_byte_u8(3U, 19U) == 0U);
+    {{ P }}CHECK({{ p }}spi_decode_be_u16(0x12U, 0x34U) == 0x1234U);
+    {{ P }}CHECK({{ p }}spi_decode_be_u32(0x12U, 0x34U, 0x56U, 0x78U) == UINT32_C(0x12345678));
+
+    {{ P }}CHECK({{ p }}reset_init_address_u16(1U) == 0x0908U);
+    {{ P }}CHECK({{ p }}reset_init_address_u16(7U) == {{ P }}PWRKEY_REG_ADDR && {{ p }}reset_init_value_u32(7U) == 0x4859U);
+    {{ P }}CHECK({{ p }}reset_init_address_u16(8U) == {{ P }}PWRKEY_REG_ADDR && {{ p }}reset_init_value_u32(8U) == 0xF27BU);
+    {{ P }}CHECK({{ p }}reset_init_write_bits_u8(10U) == 32U && {{ p }}reset_init_write_bits_u8(11U) == 0U);
+    {{ P }}CHECK({{ p }}system_clock_hz_u32(32000000U, 2U) == 16000000U);
+    {{ P }}CHECK({{ p }}system_clock_divisor_u8(0U) == 1U && {{ p }}system_clock_divisor_u8(63U) == 32U);
+
+    {{ P }}CHECK({{ p }}sequencer_write_address_valid_bool(0x21FCU) && !{{ p }}sequencer_write_address_valid_bool(0x21FDU));
+    {{ P }}CHECK({{ p }}sequencer_write_u32(0x21FCU, 0x12345678U) == UINT32_C(0xFF345678));
+    {{ P }}CHECK({{ p }}sequencer_wait_u32(UINT32_MAX) == UINT32_C(0x3FFFFFFF));
+    {{ P }}CHECK({{ p }}sequencer_timeout_u32(1U) == UINT32_C(0x40000001));
+    {{ P }}CHECK({{ p }}sequencer_info_u32(4U, 12U) == UINT32_C(0x0004000C));
+    {{ P }}CHECK({{ p }}sequencer_trigger_u16(3U) == 8U && {{ p }}sequencer_trigger_u16(4U) == 0U);
+    {{ P }}CHECK({{ p }}fifo_memory_words_u16(2U) == 1024U);
+    {{ P }}CHECK({{ p }}fifo_ecc_u8(1U) == 97U);
+    {{ P }}CHECK({{ p }}fifo_ecc_valid_bool(UINT32_C(0xC2000001)) && !{{ p }}fifo_ecc_valid_bool(1U));
+    {{ P }}CHECK({{ p }}fifo_sequence_id_u8(UINT32_C(0x01800000)) == 3U);
+    {{ P }}CHECK({{ p }}fifo_dft_tag_u8(UINT32_C(0x007FFFFF)) == 31U);
+    {{ P }}CHECK({{ p }}fifo_dft_payload_i32(UINT32_C(0x007FFFFF)) == -1);
+    {{ P }}CHECK({{ p }}dft_signed_i32(UINT32_C(0x20000)) == -131072 && {{ p }}dft_value_f64(0x3FFFFU) == -0.25);
+
+    {{ P }}CHECK({{ p }}waveform_fcw_u32(1000.0, 16000000.0, 0x5502U) == 67109U);
+    {{ P }}CHECK({{ p }}waveform_fcw_u32(1000.0, 16000000.0, 0x5500U) == 4194U);
+    {{ P }}CHECK({{ p }}waveform_fcw_u32(-1.0, 16000000.0, 0x5502U) == UINT32_MAX);
+    {{ P }}CHECK({{ p }}waveform_phase_u32(-90.0) == UINT32_C(0xC0000));
+    {{ P }}CHECK({{ p }}waveform_phase_u32(360.0) == 0U && {{ p }}waveform_phase_f64(0x40000U) == 90.0);
+    {{ P }}CHECK({{ p }}waveform_trapezoid_period_f64(1U, 0U, 3U, 0U, 16.0) == 0.25);
+    {{ P }}CHECK({{ p }}wake_timer_count_u32(1.25, 32768.0) == 40960U);
+    {{ P }}CHECK({{ p }}wake_timer_count_u32(32.0, 32768.0) == UINT32_MAX);
+    {{ P }}CHECK({{ p }}wake_timer_join_u32({{ p }}wake_timer_split_low_u16(0xABCDEU),
+                                         {{ p }}wake_timer_split_high_u8(0xABCDEU)) == UINT32_C(0xABCDE));
+    {{ P }}CHECK({{ p }}wake_timer_order_slot_u16(0x0039U, 3U, 1U) == 0x0079U);
+
+    {{ P }}CHECK({{ p }}adc_sinc3_osr_u16(3U) == 5U && {{ p }}adc_sinc2_osr_u16(11U) == 1333U);
+    {{ P }}CHECK({{ p }}adc_dft_samples_u16(12U) == 16384U && {{ p }}adc_dft_samples_u16(13U) == 0U);
+    {{ P }}CHECK({{ p }}adc_voltage_f64(32768U, 1.82, 1.0) == 0.0);
+    {{ P }}CHECK({{ p }}adc_dft_magnitude_f64(3.0, 4.0) == 5.0);
+    {{ P }}CHECK({{ p }}adc_dft_angle_f32(1.0f, 0.0f) == 0.0f);
+    {{ P }}CHECK({{ p }}adc_effective_bits_f64(32.0, 0.5) == 6.0);
+    {{ P }}CHECK({{ p }}adc_offset_codes_f64(0x7FFFU) == -0.25);
+    {{ P }}CHECK({{ p }}adc_gain_factor_f32(0x4000U) == 1.0f);
+    {{ P }}CHECK({{ p }}lpdac_pack_u32(63U, 0x0FFFU) == UINT32_C(0x0003FFFF));
+    {{ P }}CHECK({{ p }}lptia_effective_ohm_u32(1U, 1U) == 200U);
+    {{ P }}CHECK({{ p }}lptia_effective_ohm_u32(2U, 7U) == 0U);
+    {{ P }}CHECK({{ p }}de0_code_i16(2U, 2U) == 0x4A && {{ p }}de0_effective_ohm_u32(0x4AU) == 210U);
+    {{ P }}CHECK({{ p }}hsdac_voltage_f64(2048U, false, false) == 0.0);
+    return 0;
+}

@@ -1,0 +1,14 @@
+/* Generated from the AD594x parsed datasheet. */
+#include "{{ p }}{{ block }}.h"
+{% for header in dependencies %}
+#include "{{ p }}{{ header }}.h"
+{% endfor %}
+{% for function in functions %}
+
+#ifndef {{ p }}{{ function.name }}
+{{ function.returns }} {{ p }}{{ function.name }}({{ function.args }})
+{
+{{ function.body|prefix(p, P) }}
+}
+#endif
+{% endfor %}

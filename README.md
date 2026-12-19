@@ -1,3 +1,4 @@
 - Project scope: [ad594x overview](docs/project.md)
 - Contributor instructions: [Agent routing](AGENTS.md)
 - Device implementation reference: [AD5940/AD5941 parsed datasheet](references/parsed-datasheet/README.md)
+- Generate, build, and use the C99 library: [C library guide](c-lib/docs/library.md)

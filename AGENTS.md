@@ -1,3 +1,4 @@
 - Project scope: [ad594x overview](docs/project.md)
 - Repository layout: [Documentation layout](docs/project.md#documentation-layout)
 - Device bring-up, register lookup, and measurement configuration: [Parsed datasheet](references/parsed-datasheet/README.md)
+- C99 generation, register conventions, and testing: [C library guide](c-lib/docs/library.md)

@@ -1,0 +1,13 @@
+#define {{ P }}REGISTER_MY_FUNC_HEAD_INC "{{ p }}test_override_head.h"
+#define {{ P }}REGISTER_MY_FUNC_TAIL_INC "{{ p }}test_override_tail.h"
+#include "../src/{{ p }}register.c"
+
+uint32_t {{ p }}custom_field_encode_u32(uint32_t value, uint32_t mask, unsigned int position)
+{
+    return (value + mask + position) & {{ P }}TEST_OVERRIDE_TAIL_VALUE;
+}
+
+int main(void)
+{
+    return {{ p }}field_replace_u32(0U, 1U, 3U, 0U) == 4U ? 0 : 1;
+}

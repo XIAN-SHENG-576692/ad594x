@@ -1,0 +1,60 @@
+/* Generated from the AD594x parsed datasheet. */
+#ifndef {{ P }}{{ block|upper }}_H
+#define {{ P }}{{ block|upper }}_H
+
+#include <stdint.h>
+{% if functions %}
+#include <stdbool.h>
+{% endif %}
+{% for reg in registers %}
+
+#define {{ P }}{{ reg.name }}_REG_ADDR {{ reg.address|hex32 }}
+#define {{ P }}{{ reg.name }}_REG_RESET_VALUE {{ reg.resets[0]|hex32 }}
+{% for reset in reg.resets[1:] %}
+#define {{ P }}{{ reg.name }}_REG_RESET_VALUE_ALTERNATE {{ reset|hex32 }}
+{% endfor %}
+#define {{ P }}{{ reg.name }}_WRITABLE_MASK {{ reg.writable|hex32 }}
+#define {{ P }}{{ reg.name }}_READABLE_MASK {{ reg.readable|hex32 }}
+#define {{ P }}{{ reg.name }}_W1C_MASK {{ reg.w1c|hex32 }}
+#define {{ P }}{{ reg.name }}_RESERVED_MASK {{ reg.reserved|hex32 }}
+{% for field in reg.fields %}
+{% set stem = P ~ reg.name ~ '_' ~ field.name %}
+#define {{ stem }}_POSITION {{ field.position }}U
+#define {{ stem }}_WIDTH {{ field.width }}U
+#define {{ stem }}_MASK {{ field.mask|hex32 }}
+{% if field.resets %}
+#define {{ stem }}_RESET_VALUE {{ field.resets[0]|hex32 }}
+{% for reset in field.resets[1:] %}
+#define {{ stem }}_RESET_VALUE_ALTERNATE {{ reset|hex32 }}
+{% endfor %}
+{% endif %}
+{% for meaning, value in field.enums.items() %}
+#define {{ stem }}_ENUM_{{ meaning }} {{ value|hex32 }}
+{% endfor %}
+{% endfor %}
+{% endfor %}
+{% for name, value in constants.items() %}
+{% if loop.first %}
+
+{% endif %}
+#define {{ P }}{{ name }} {{ value|hex32 }}
+{% endfor %}
+{% if functions %}
+
+#ifdef {{ P }}{{ block|upper }}_MY_FUNC_HEAD_INC
+#include {{ P }}{{ block|upper }}_MY_FUNC_HEAD_INC
+#endif
+{% for function in functions %}
+
+/* {{ function.doc }} */
+#ifndef {{ p }}{{ function.name }}
+{{ function.returns }} {{ p }}{{ function.name }}({{ function.args }});
+#endif
+{% endfor %}
+
+#ifdef {{ P }}{{ block|upper }}_MY_FUNC_TAIL_INC
+#include {{ P }}{{ block|upper }}_MY_FUNC_TAIL_INC
+#endif
+{% endif %}
+
+#endif
