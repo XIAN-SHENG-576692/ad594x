@@ -1,0 +1,50 @@
+signal	ad5940_balls	ad5941_leads	role
+AFE1	B2	34	Analog front end node
+AFE2	C2	35	Analog front end node
+AFE3	A2	27	Analog front end node
+AFE4	A1	28	Analog front end node
+AIN0	D2	39	Analog input via switch matrix
+AIN1	B3	38	Analog input via switch matrix
+AIN2	A3	37	Analog input via switch matrix
+AIN3/BUF_VREF1V8	B5	36	Analog input via switch matrix or buffered 1.82 V output
+AIN4/LPF0	B4	40	Analog input or LPTIA output filter capacitor
+AIN6	C5	not applicable	Analog input
+CE0	A7	47	Counter electrode connection
+RE0	A8	48	Reference electrode connection
+SE0	A6	45	Sense electrode connection
+DE0	B6	46	High speed TIA connection
+RCAL0	C1	32	Calibration resistor terminal A
+RCAL1	B1	33	Calibration resistor terminal B
+RC0_0	C8	3	LPTIA feedback node
+RC0_1	B8	2	LPTIA output and reconstruction filter node
+RC0_2	C6	1	Optional reconstruction filter node
+VBIAS0	C7	8	LPDAC potentiostat bias output
+VZERO0	B7	9	LPDAC TIA bias output
+VBIAS_CAP	D1	31	ADC input bias bypass
+VREF_1V82	A5	43	ADC reference bypass
+VREF_2V5	D7	4	Low power reference bypass
+AVDD	A4,F2	30,41	Analog supply
+AVDD_REG	D8	5	Analog regulator bypass
+AGND	C4,E3	29,42	Analog ground
+AGND_REF	D5	44	Analog reference ground
+DVDD	F3	6	Digital supply
+DVDD_REG_1V8	G3	14	Digital regulator bypass
+DGND	E4,E5,E6	13,23,25	Digital ground
+IOVDD	G2	26	Digital pad supply
+CS	F7	15	Active-low SPI chip select
+SCLK	F8	16	SPI clock input
+MOSI	E7	17	SPI data input
+MISO	E8	18	SPI data output
+RESET	F1	22	Active-low reset input
+GPIO0	F5	19	Digital I/O
+GPIO1	D6	20	Digital I/O
+GPIO2	E1	21	Digital I/O
+GPIO3	E2	not applicable	Digital I/O
+GPIO4	G7	not applicable	Digital I/O
+GPIO5	F6	not applicable	Digital I/O
+GPIO6	F4	not applicable	Digital I/O
+GPIO7	G4	not applicable	Digital I/O
+XTALI	G5	11	Crystal input
+XTALO	G6	12	Crystal output
+DNC	C3,D3,D4,G1,G8	7,10,24	Leave unconnected
+EPAD	not applicable	EPAD	Connect to ground

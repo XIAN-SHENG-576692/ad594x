@@ -1,2 +1,3 @@
 - Project scope: [ad594x overview](docs/project.md)
 - Contributor instructions: [Agent routing](AGENTS.md)
+- Device implementation reference: [AD5940/AD5941 parsed datasheet](references/parsed-datasheet/README.md)

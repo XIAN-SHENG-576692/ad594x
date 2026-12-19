@@ -1,0 +1,97 @@
+field	code	input	constraint	page	table
+MUXSELN	0x00	floating		62	51
+MUXSELN	0x01	HSTIA negative		62	51
+MUXSELN	0x02	LPTIA negative		62	51
+MUXSELN	0x03	reserved		62	51
+MUXSELN	0x04	AIN0		62	51
+MUXSELN	0x05	AIN1		62	51
+MUXSELN	0x06	AIN2		62	51
+MUXSELN	0x07	AIN3/BUF_VREF1V8		62	51
+MUXSELN	0x08	VBIAS_CAP		62	51
+MUXSELN	0x09	reserved		62	51
+MUXSELN	0x0A	reserved		62	51
+MUXSELN	0x0B	TEMPSEN_N		62	51
+MUXSELN	0x0C	AIN4/LPF0		62	51
+MUXSELN	0x0D	reserved		62	51
+MUXSELN	0x0E	AIN6	AD5940 only	62	51
+MUXSELN	0x0F	reserved		62	51
+MUXSELN	0x10	VZERO0 pin		62	51
+MUXSELN	0x11	VBIAS0 pin		62	51
+MUXSELN	0x12	reserved		62	51
+MUXSELN	0x13	reserved		62	51
+MUXSELN	0x14	excitation amplifier negative		62	51
+MUXSELN	0x15	reserved		62	51
+MUXSELN	0x16	reserved		62	51
+MUXSELN	0x17	not specified		62	51
+MUXSELN	0x18	not specified		62	51
+MUXSELN	0x19	not specified		62	51
+MUXSELN	0x1A	not specified		62	51
+MUXSELN	0x1B	not specified		62	51
+MUXSELN	0x1C	not specified		62	51
+MUXSELN	0x1D	not specified		62	51
+MUXSELN	0x1E	not specified		62	51
+MUXSELN	0x1F	not specified		62	51
+MUXSELP	0x00	floating		63	51
+MUXSELP	0x01	HSTIA positive		63	51
+MUXSELP	0x02	reserved		63	51
+MUXSELP	0x03	reserved		63	51
+MUXSELP	0x04	AIN0		63	51
+MUXSELP	0x05	AIN1		63	51
+MUXSELP	0x06	AIN2		63	51
+MUXSELP	0x07	AIN3/BUF_VREF1V8		63	51
+MUXSELP	0x08	AVDD/2		63	51
+MUXSELP	0x09	DVDD/2		63	51
+MUXSELP	0x0A	AVDD_REG/2		63	51
+MUXSELP	0x0B	temperature sensor positive		63	51
+MUXSELP	0x0C	VBIAS_CAP		63	51
+MUXSELP	0x0D	DE0 pin		63	51
+MUXSELP	0x0E	SE0 pin		63	51
+MUXSELP	0x0F	AFE3		63	51
+MUXSELP	0x10	2.5 V internal reference buffer / 2		63	51
+MUXSELP	0x11	reserved		63	51
+MUXSELP	0x12	HSDAC internal 1.8 V reference	AFECON[20]=1 and AFECON[6]=1	63	51
+MUXSELP	0x13	TEMPSEN_N		63	51
+MUXSELP	0x14	AIN4/LPF0		63	51
+MUXSELP	0x15	reserved		63	51
+MUXSELP	0x16	AIN6	AD5940 only	63	51
+MUXSELP	0x17	VZERO0 pin		63	51
+MUXSELP	0x18	VBIAS0 pin		63	51
+MUXSELP	0x19	CE0 pin		63	51
+MUXSELP	0x1A	RE0 pin		63	51
+MUXSELP	0x1B	AFE4 pin		63	51
+MUXSELP	0x1C	reserved		63	51
+MUXSELP	0x1D	AFE1 pin		63	51
+MUXSELP	0x1E	AFE2 pin		63	51
+MUXSELP	0x1F	VCE0/2		63	51
+MUXSELP	0x20	reserved		63	51
+MUXSELP	0x21	LPTIA_P		63	51
+MUXSELP	0x22	reserved		63	51
+MUXSELP	0x23	AGND_REF		63	51
+MUXSELP	0x24	buffered excitation P node		63	51
+MUXSELP	0x25	not specified		63	51
+MUXSELP	0x26	not specified		63	51
+MUXSELP	0x27	not specified		63	51
+MUXSELP	0x28	not specified		63	51
+MUXSELP	0x29	not specified		63	51
+MUXSELP	0x2A	not specified		63	51
+MUXSELP	0x2B	not specified		63	51
+MUXSELP	0x2C	not specified		63	51
+MUXSELP	0x2D	not specified		63	51
+MUXSELP	0x2E	not specified		63	51
+MUXSELP	0x2F	not specified		63	51
+MUXSELP	0x30	not specified		63	51
+MUXSELP	0x31	not specified		63	51
+MUXSELP	0x32	not specified		63	51
+MUXSELP	0x33	not specified		63	51
+MUXSELP	0x34	not specified		63	51
+MUXSELP	0x35	not specified		63	51
+MUXSELP	0x36	not specified		63	51
+MUXSELP	0x37	not specified		63	51
+MUXSELP	0x38	not specified		63	51
+MUXSELP	0x39	not specified		63	51
+MUXSELP	0x3A	not specified		63	51
+MUXSELP	0x3B	not specified		63	51
+MUXSELP	0x3C	not specified		63	51
+MUXSELP	0x3D	not specified		63	51
+MUXSELP	0x3E	not specified		63	51
+MUXSELP	0x3F	not specified		63	51
