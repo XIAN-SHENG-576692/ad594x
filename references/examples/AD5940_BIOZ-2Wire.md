@@ -1,0 +1,13 @@
+# AD5940_BIOZ-2Wire
+
+Measure the complex impedance of a two-lead fixture between CE0 and AIN2 using the excitation voltage and the high-speed TIA current. Set the physical calibration resistance to the configured 10 kΩ.
+
+1. Hardware-reset and initialize the AFE. The platform selects the external crystal for system and ADC clocks with divide-by-one, enables LFOSC and initially disables HFOSC. Allocate 4 KiB to the DFT FIFO and 2 KiB to sequence SRAM. Use a four-word FIFO threshold through INTC0 on GP0 and enable INTC1 flags for polling. Configure GP2 as a trigger input and GP1/4/5/6 as synchronization outputs.
+2. Set RTIA to 200 Ω, ADC PGA to ×1.5, DAC amplitude scale to 600 mVpp, excitation-buffer gain to ×2 and HSDAC gain to ×1. The active sweep has 40 linearly spaced points from 1 kHz to 200 kHz. Single-tone mode uses 20 kHz. Calibrate RTIA through RCAL for the active frequency or each sweep point.
+3. Load the initialization and measurement sequences at SRAM word 0 with a 512-word host buffer. Select the SINC2 and SINC3 ratios, DFT source and DFT length from the library frequency table. Enable Hann windowing. For the high-power tier in the default sweep, 20 kHz and above, select 32 MHz ADC clock, 1.6 MSPS ADC rate and HSDAC update code 0x07. Otherwise use 16 MHz, 800 kSPS and 0x1B. Recalculate the DFT delay and patch both measurement waits in SRAM at each frequency. The source splits a wait that exceeds the single-command limit.
+4. Start sequence 0 on the wake-up timer at the configured 5 Hz rate. Route CE0 to D/P and AIN2 to N/T, adding the internal RTIA to T. First capture the HSTIA differential output, then capture VCE0 against the N switch node. Release the stimulus path and enter hibernate until the next wake.
+5. Service GP0 and drain four words per point in current-then-voltage order. The source sign-extends the 18-bit values, reverses both components of the current-sense result, divides by calibrated RTIA for current, then divides the voltage result by current for impedance. It prints the completed frequency in Hz and real and imaginary impedance in Ω over UART.
+6. Preserve one four-word record per service when reproducing the shipped sweep. The source indexes adjacent DFT pairs with a unit stride when processing multiple records, so batched records would overlap. It also requests RTIA magnitude and phase but passes those fields to complex division as real and imaginary parts. For calibrated impedance, request Cartesian RTIA or convert the polar result before division.
+
+- [Upstream example](https://github.com/analogdevicesinc/ad5940-examples/tree/ae917b69b4f71214c7f19ae3eef563b9c547d48f/examples/AD5940_BIOZ-2Wire)
+- [Analog front end](../parsed-datasheet/docs/analog.md)

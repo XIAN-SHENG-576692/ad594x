@@ -1,0 +1,12 @@
+# AD5940_Impedance
+
+Measure complex impedance with a calibration resistor and an unknown sampled through the same high-speed TIA. The default routing targets the EVAL-AD5940ELCZ dummy sensor. Drive CE0, sense RE0 on P and SE0 on N, and route SE0LOAD through T to the internal RTIA. For two-wire operation, use the D/P pair at one terminal and N/T at the other. Match the configured 10 kΩ RCAL to the physical resistor and use the 5 kΩ RTIA for the default load.
+
+1. Hardware-reset and initialize the AFE. Use the 16 MHz internal oscillator for the ADC and system clocks and enable LFOSC for the wake-up timer. Allocate 4 KiB to the DFT FIFO and 2 KiB to sequencer SRAM. Enable all INTC1 flags for polling and route the four-word FIFO threshold through INTC0 to GP0. GP1 indicates sleep and GP2 marks measurement activity.
+2. Load the initialization sequence followed by the measurement sequence at SRAM word 0 using a 512-word host buffer. Configure high-power AFE mode with 250 kHz bandwidth, ADC PGA ×1, SINC3 OSR 2 and a Hann-windowed 16,384-point DFT fed by SINC3. The waveform configuration uses an 800 mVpp amplitude scale, excitation-buffer gain ×2 and HSDAC gain ×1. The default bias setting is zero. The active sweep has 101 logarithmic points from 100 Hz to 100 kHz. Disabling it selects 60 kHz.
+3. Run initialization and start wake-up timer sequence 0. The configured rate is 20 triggers/s with continuous acquisition. Budget both DFTs and settling time when selecting a trigger period. At 400 kSPS, two 16,384-point windows alone take about 82 ms, longer than the configured 50 ms period.
+4. For each trigger, acquire one complex HSTIA result through RCAL, then acquire another through the unknown. Wait about 250 µs after wake and 10 µs after enabling each acquisition path, then wait the calculated DFT clocks. Turn off the measurement blocks and enter hibernate.
+5. On GP0, clear the host flag and drain complete four-word records. Sign-extend the 18-bit words and negate each stored imaginary component to reconstruct the phasor. Multiply the complex RCAL-to-unknown DFT ratio by the RCAL resistance. Print the completed frequency in Hz, magnitude in Ω and phase in degrees over UART. The FIFO service programs the next excitation frequency.
+
+- [Upstream example](https://github.com/analogdevicesinc/ad5940-examples/tree/ae917b69b4f71214c7f19ae3eef563b9c547d48f/examples/AD5940_Impedance)
+- [Analog front end](../parsed-datasheet/docs/analog.md)

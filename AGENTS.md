@@ -1,4 +1,6 @@
 - Project scope: [ad594x overview](docs/project.md)
+- Getting started: [Build the library and bring up the device](docs/project.md#getting-started)
 - Repository layout: [Documentation layout](docs/project.md#documentation-layout)
 - Device bring-up, register lookup, and measurement configuration: [Parsed datasheet](references/parsed-datasheet/README.md)
 - C99 generation, register conventions, and testing: [C library guide](c-lib/docs/library.md)
+- Example selection, setup, and measurement flow: [AD5940 example guides](references/examples/README.md)
