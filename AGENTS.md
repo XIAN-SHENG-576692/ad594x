@@ -1,3 +1,4 @@
 - Project scope: [ad594x overview](docs/project.md)
 - Repository layout: [Documentation layout](docs/project.md#documentation-layout)
 - Device bring-up, register lookup, and measurement configuration: [Parsed datasheet](references/parsed-datasheet/README.md)
+- Example selection, setup, and measurement flow: [AD5940 example guides](references/examples/README.md)

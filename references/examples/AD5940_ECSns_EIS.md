@@ -1,0 +1,13 @@
+# AD5940_ECSns_EIS
+
+Measure a three-lead electrochemical sensor and remove the series load impedance from the result. Use the EVAL-AD5940ELCZ sensor path with CE0 drive, RE0 feedback and SE0 working electrode. Set the physical RCAL close to the expected sensor impedance, 200 Ω in the default configuration.
+
+1. Hardware-reset and initialize the AFE. Use 16 MHz HFOSC for system and ADC and enable LFOSC. Allocate 4 KiB to the DFT FIFO and 2 KiB to sequence SRAM. Poll INTC1 for completion and route the six-word FIFO threshold through INTC0 to GP0. GP1 indicates sleep and GP2 marks acquisition.
+2. Use low-power AFE mode with 250 kHz bandwidth, 200 Ω high-speed RTIA, ADC PGA ×1 and a Hann-windowed 16,384-point DFT fed by SINC3 with OSR 4. Set 300 mVpp on the DAC amplitude scale, buffer gain ×0.25 and HSDAC gain ×0.2 for a nominal 15 mVpp stimulus. Set zero differential DC bias. Set a valid VZERO operating point before converting it to a DAC code. The source leaves Vzero at zero from static initialization even though the header calls for about 1100 mV and the conversion subtracts 200 mV.
+3. Generate initialization and measurement sequences at SRAM word 0 with a 512-word host buffer. In the low-power loop, use 4 kΩ RTIA, 1 MΩ filter resistance and 100 Ω load. Configure a fixed 1 kHz stimulus. The optional sweep is 101 logarithmic points from 100 Hz to 100 kHz. The frequency change updates the waveform, so set the AFE mode separately for high-frequency use.
+4. Start sequence 0 with the wake-up timer. Its nominal 20 Hz setting gives a 50 ms period. With SINC3 OSR 4 and an 800 kSPS raw ADC, each 16,384-point capture alone takes about 82 ms. Budget all three DFTs and servicing time when selecting a trigger period.
+5. Disconnect the low-power RTIA to preserve the filter charge. Use the high-speed TIA to record the sensor plus load with CE0/RE0/SE0LOAD routing, then the load alone with SE0 on D/P and SE0LOAD on N/T. Finally route RCAL0 to D/P and RCAL1 to N/T, reconnect the low-power loop and capture RCAL. Open the high-speed switches at sequence end. The example leaves the low-power loop active.
+6. Drain six FIFO words per result in order of sensor-plus-load, load, then RCAL. Sign-extend each 18-bit value and reverse the stored imaginary sign. Divide the RCAL phasor by each load-path phasor and multiply each ratio by the RCAL resistance. Subtract the resulting load impedance from the sensor-plus-load impedance. Print frequency in Hz, magnitude in Ω and phase in degrees over UART.
+
+- [Upstream example](https://github.com/analogdevicesinc/ad5940-examples/tree/ae917b69b4f71214c7f19ae3eef563b9c547d48f/examples/AD5940_ECSns_EIS)
+- [Analog front end](../parsed-datasheet/docs/analog.md)
