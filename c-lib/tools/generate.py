@@ -2,6 +2,7 @@
 """Generate concrete C99 sources or a prefix-only template."""
 
 import argparse
+import shutil
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -77,6 +78,7 @@ def main():
             parser.error(str(error))
         output = args.output or LIBRARY / "generated/concrete"
     generate(output, lower, upper, args.reference)
+    shutil.copyfile(LIBRARY.parent / "LICENSE", output / "LICENSE")
 
 
 if __name__ == "__main__":

@@ -8,6 +8,10 @@ C99 register definitions and pure numeric functions for AD5940 and AD5941, gener
 - **Bring up a board with upstream firmware.** Follow the [example setup](../references/examples/getting-started.md) for the pinned firmware and driver, host wiring, and serial console. Confirm communication with the [SPI example](../references/examples/AD5940_SPI.md), then choose a [measurement example](../references/examples/README.md).
 - **Bring up a board with direct register access.** Follow the [host bring-up sequence](../references/parsed-datasheet/docs/bring-up.md#host-bring-up) for SPI, device identification, reset, and initialization.
 
+## License
+
+The project uses the [MIT License](../LICENSE). Keep the copyright and permission notices with copies or substantial portions of the software. Consult Analog Devices’ terms for its datasheet and upstream firmware.
+
 ## Documentation layout
 
 - `README.md` routes project readers. `AGENTS.md` routes contributors.

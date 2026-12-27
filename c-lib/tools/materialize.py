@@ -2,6 +2,7 @@
 """Set the C symbol and file prefix in a prefix-only AD594x release."""
 
 import argparse
+import shutil
 from pathlib import Path
 import re
 
@@ -22,6 +23,9 @@ def main():
         lower, upper = prefix_parts(args.prefix)
     except ValueError as error:
         parser.error(str(error))
+    if (args.template / "LICENSE").is_file():
+        args.output.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(args.template / "LICENSE", args.output / "LICENSE")
     for directory in ("include", "src", "tests"):
         for source in sorted((args.template / directory).glob("*")):
             target = args.output / directory / source.name.replace("@p@", lower)

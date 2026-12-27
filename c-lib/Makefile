@@ -16,6 +16,7 @@ debug: generate
 prefix-test: generate
 	$(PYTHON) tools/generate.py --prefix-template
 	$(PYTHON) tools/materialize.py generated/prefix-template generated/rematerialized --prefix ad594x
+	cmp ../LICENSE generated/rematerialized/LICENSE
 	diff -r generated/concrete/include generated/rematerialized/include
 	diff -r generated/concrete/src generated/rematerialized/src
 	diff -r generated/concrete/tests generated/rematerialized/tests
@@ -35,5 +36,5 @@ package: prefix-test
 	cp tools/materialize.py generated/prefix-template/
 	cp setup/build.mk generated/prefix-template/Makefile
 	cp docs/library.md generated/prefix-template/README.md
-	tar -czf generated/releases/ad594x-concrete.tar.gz -C generated/concrete include src tests Makefile README.md
-	tar -czf generated/releases/ad594x-prefix-template.tar.gz -C generated/prefix-template include src tests Makefile README.md materialize.py
+	tar -czf generated/releases/ad594x-concrete.tar.gz -C generated/concrete include src tests Makefile README.md LICENSE
+	tar -czf generated/releases/ad594x-prefix-template.tar.gz -C generated/prefix-template include src tests Makefile README.md LICENSE materialize.py

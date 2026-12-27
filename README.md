@@ -1,5 +1,6 @@
 - Project scope: [ad594x overview](docs/project.md)
 - Getting started: [Build the library and bring up the device](docs/project.md#getting-started)
+- Project license: [MIT License](LICENSE)
 - Contributor instructions: [Agent routing](AGENTS.md)
 - Device implementation reference: [AD5940/AD5941 parsed datasheet](references/parsed-datasheet/README.md)
 - Generate, build, and use the C99 library: [C library guide](c-lib/docs/library.md)

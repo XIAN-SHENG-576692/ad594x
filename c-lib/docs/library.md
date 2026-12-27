@@ -44,4 +44,6 @@ LPDAC voltages use the nominal transfer before the ladder interaction. The parse
 2. In that header, map the lowercase function name to a replacement with `#define ad594x_field_encode_u32 board_field_encode_u32` and declare the replacement. The macro suppresses the default declaration and definition.
 3. Optionally define `AD594X_<BLOCK>_MY_FUNC_TAIL_INC` to include a header after the default declarations.
 
+Both source archives include the MIT license in `LICENSE`. Retain it when redistributing the library.
+
 Version tags beginning with `v` trigger the GitHub Actions build and publish `ad594x-concrete.tar.gz` and `ad594x-prefix-template.tar.gz`.
